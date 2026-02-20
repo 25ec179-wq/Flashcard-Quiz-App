@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flashcard Quiz App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .card {
+            background: white;
+            width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px gray;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Flashcard Quiz App</h2>
+
+<div class="card">
+    <h3 id="question"></h3>
+    <p id="answer" style="display:none;"></p>
+    <button onclick="showAnswer()">Show Answer</button>
+    <br><br>
+    <button onclick="prevCard()">Previous</button>
+    <button onclick="nextCard()">Next</button>
+</div>
+
+<h3>Add New Flashcard</h3>
+<input type="text" id="newQuestion" placeholder="Enter Question">
+<input type="text" id="newAnswer" placeholder="Enter Answer">
+<br>
+<button onclick="addCard()">Add</button>
+<button onclick="deleteCard()">Delete Current</button>
+
+<script>
+let flashcards = [
+    { question: "What is Java?", answer: "Java is a programming language." },
+    { question: "What is HTML?", answer: "HTML is used to create web pages." }
+];
+
+let currentIndex = 0;
+
+function displayCard() {
+    document.getElementById("question").innerText = flashcards[currentIndex].question;
+    document.getElementById("answer").innerText = flashcards[currentIndex].answer;
+    document.getElementById("answer").style.display = "none";
+}
+
+function showAnswer() {
+    document.getElementById("answer").style.display = "block";
+}
+
+function nextCard() {
+    if (currentIndex < flashcards.length - 1) {
+        currentIndex++;
+        displayCard();
+    }
+}
+
+function prevCard() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        displayCard();
+    }
+}
+
+function addCard() {
+    let q = document.getElementById("newQuestion").value;
+    let a = document.getElementById("newAnswer").value;
+
+    if (q && a) {
+        flashcards.push({ question: q, answer: a });
+        document.getElementById("newQuestion").value = "";
+        document.getElementById("newAnswer").value = "";
+        alert("Flashcard Added!");
+    }
+}
+
+function deleteCard() {
+    if (flashcards.length > 1) {
+        flashcards.splice(currentIndex, 1);
+        currentIndex = 0;
+        displayCard();
+    }
+}
+
+displayCard();
+</script>
+
+</body>
+</html>
